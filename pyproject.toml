@@ -1,0 +1,83 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "riny"
+dynamic = ["version"]
+description = "Lightweight, framework-agnostic schema validation for async WebSockets."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Abiral Bhattarai" }]
+dependencies = ["pydantic>=2.11"]
+keywords = ["websocket", "validation", "pydantic", "asgi", "fastapi", "starlette", "strawberry", "aiohttp"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: AsyncIO",
+    "Framework :: FastAPI",
+    "Framework :: Pydantic :: 2",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Internet :: WWW/HTTP",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Repository = "https://github.com/AbiralBhattarai/riny"
+
+[project.optional-dependencies]
+msgspec = ["msgspec>=0.18"]
+starlette = ["starlette>=0.27"]
+fastapi = ["fastapi>=0.100"]
+strawberry = ["strawberry-graphql>=0.220"]
+websockets = ["websockets>=13"]
+aiohttp = ["aiohttp>=3.9"]
+all = ["riny[msgspec,starlette,fastapi,strawberry,websockets,aiohttp]"]
+
+[dependency-groups]
+dev = [
+    "riny[all]",
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    "pytest-aiohttp>=1.0",
+    "pytest-benchmark>=4",
+    "httpx2",
+    "uvicorn>=0.27",
+    "mypy>=1.8",
+    "ruff>=0.4",
+]
+
+[tool.hatch.version]
+path = "src/riny/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/riny"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/README.md", "/CHANGELOG.md", "/LICENSE"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+strict = true
+python_version = "3.10"
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "riny.stream_dependency"]
