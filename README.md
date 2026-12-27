@@ -444,11 +444,11 @@ websockets `max_size` (1 MiB) or aiohttp `max_msg_size` (4 MiB).
 
 **Lower `max_frame_bytes` if untrusted clients can send lists.** A 1 MiB frame can hold hundreds of
 thousands of invalid items. Pydantic then blocks the event loop for about 40 ms with `list[int]`, or
-350 ms with a list of a four-way union.
+up to about 450 ms with a list of a four-way union.
 
 **Cap the size of your own error replies.** The default one lists at most 10 errors, then adds
 `"truncated": true`, and shortens long values. A custom `error_formatter` gets all of `err.errors`,
-and a 50 KB frame can cause 10,000 of them. Above that, the list is a single `too_many_errors` entry.
+and a 30 KB frame can cause 10,000 of them. Above that, the list is a single `too_many_errors` entry.
 
 **Use uvicorn 0.27 or later.** Older versions raise errors of their own when a client disconnects,
 and neither Starlette nor riny catches them.
