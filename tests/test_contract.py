@@ -205,10 +205,11 @@ def test_mixed_backends_rejected():
 
 @pytest.mark.parametrize("schema", [ChatMessage, MChat])
 def test_deeply_nested_frame_is_invalid_json(schema):
-    depth = 200_000
+    # Since Python 3.14 the limit is the size of the C stack, so go far beyond a usual one.
+    depth = 5_000_000
     frame = '{"x":' + "[" * depth + "]" * depth + "}"
     with pytest.raises(InvalidJSONError):
-        WebSocketContract(schema).validate_incoming(frame)
+        WebSocketContract(schema, max_frame_bytes=len(frame)).validate_incoming(frame)
 
 
 def test_msgspec_errors_have_pydantic_shape():
