@@ -121,8 +121,24 @@ The examples below reuse these models.
 
 There are three ways to use riny here. Start with `validate_stream`, as in the quick start.
 
-**`validate_stream`** in the endpoint. Call `accept()` before you iterate. When the loop ends by
-itself the socket is already closed, so don't close it again. If you `break` out, close it yourself.
+**`validate_stream`** in the endpoint. Call `accept()` before you iterate:
+
+```python
+from fastapi import WebSocketDisconnect
+from riny import validate_stream
+
+@app.websocket("/ws/stream")
+async def rooms_stream(ws: WebSocket):
+    await ws.accept()
+    try:
+        async for event in validate_stream(ws, RoomEvent):
+            await ws.send_text(f"got a {event.type} event")
+    except WebSocketDisconnect:
+        pass  # the client left while you were replying
+```
+
+When the loop ends by itself the socket is already closed, so don't close it again. If you `break`
+out, close it yourself.
 
 If the client leaves while you are replying, the send raises `WebSocketDisconnect` (`OSError` on
 older Starlette versions). Catch it, or the server logs a traceback.

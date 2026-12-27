@@ -30,7 +30,10 @@ classifiers = [
 ]
 
 [project.urls]
+Homepage = "https://github.com/AbiralBhattarai/riny"
 Repository = "https://github.com/AbiralBhattarai/riny"
+Issues = "https://github.com/AbiralBhattarai/riny/issues"
+Changelog = "https://github.com/AbiralBhattarai/riny/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 msgspec = ["msgspec>=0.18"]
