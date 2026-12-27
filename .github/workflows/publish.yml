@@ -1,0 +1,20 @@
+name: Publish
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  pypi:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write # lets PyPI trust this workflow, so no token is needed
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - run: uv build
+      - name: Check that the tag matches the package version
+        run: test -f "dist/riny-${GITHUB_REF_NAME#v}.tar.gz"
+      - run: uv publish --trusted-publishing always
