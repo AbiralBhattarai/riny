@@ -70,7 +70,7 @@ class RinyMiddleware:
     """Validate frames on matching WebSocket paths before the endpoint sees them.
 
     Valid frames reach the endpoint unchanged, plus the parsed model under
-    ``message["riny.model"]`` (read it with :func:`receive_model`). Invalid frames are
+    ``message["riny.model"]`` (read it with ``receive_model``). Invalid frames are
     handled by ``on_error`` and never reach the endpoint. More than ``max_invalid_frames``
     of them close the connection with code 1008, whatever the policy. ``on_invalid`` and
     ``error_formatter`` work as in ``validate_stream``.
@@ -196,7 +196,7 @@ class RinyMiddleware:
 
 
 async def receive_model(websocket: Any) -> Any:
-    """Receive the next frame's validated model. Requires :class:`RinyMiddleware` on the route.
+    """Receive the next frame's validated model. Requires ``RinyMiddleware`` on the route.
 
     Raises ``starlette.websockets.WebSocketDisconnect`` when the client disconnects.
     """
@@ -226,7 +226,7 @@ def stream_dependency(schema: Any = None, **kwargs: Any) -> Callable[..., AsyncI
 
     Takes the same arguments as ``validate_stream``, except ``source``.
 
-    Accept the socket before iterating::
+    Accept the socket before iterating:
 
         @app.websocket("/ws")
         async def ws(websocket: WebSocket, events=Depends(stream_dependency(RoomEvent))):

@@ -31,6 +31,7 @@ classifiers = [
 
 [project.urls]
 Homepage = "https://github.com/AbiralBhattarai/riny"
+Documentation = "https://abiralbhattarai.github.io/riny/"
 Repository = "https://github.com/AbiralBhattarai/riny"
 Issues = "https://github.com/AbiralBhattarai/riny/issues"
 Changelog = "https://github.com/AbiralBhattarai/riny/blob/main/CHANGELOG.md"
@@ -56,6 +57,13 @@ dev = [
     "mypy>=1.8",
     "ruff>=0.4",
 ]
+docs = [
+    "mkdocstrings-python>=2",
+    "zensical>=0.1.8",
+]
+
+[tool.uv.dependency-groups]
+docs = { requires-python = ">=3.11" }
 
 [tool.hatch.version]
 path = "src/riny/__init__.py"

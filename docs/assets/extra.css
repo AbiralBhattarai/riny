@@ -1,0 +1,47 @@
+:root {
+  --md-primary-fg-color: #0c2b2a;
+  --md-primary-fg-color--light: #17403e;
+  --md-primary-fg-color--dark: #081d1c;
+  --md-accent-fg-color: #12a56b;
+  --md-accent-fg-color--transparent: #12a56b1a;
+}
+
+[data-md-color-scheme="default"] {
+  --md-typeset-a-color: #0b7a4f;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-hue: 175;
+  --md-accent-fg-color: #4fe0a0;
+  --md-accent-fg-color--transparent: #4fe0a01a;
+  --md-typeset-a-color: #4fe0a0;
+}
+
+/* The dark primary color would be invisible on a dark page. */
+[data-md-color-scheme="slate"] .md-button {
+  color: #4fe0a0;
+}
+
+[data-md-color-scheme="slate"] .md-button--primary {
+  background-color: #4fe0a0;
+  border-color: #4fe0a0;
+  color: #0c2b2a;
+}
+
+/* On the home page the wordmark replaces the title. Screen readers still get the title. */
+.md-typeset .hidden-title {
+  clip-path: inset(50%);
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  position: absolute;
+  width: 1px;
+}
+
+.md-typeset .wordmark {
+  width: 18rem;
+}
+
+.md-typeset .tagline {
+  font-size: 1.2rem;
+}
