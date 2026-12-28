@@ -1,4 +1,9 @@
-# riny
+<h1>
+    <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AbiralBhattarai/riny/main/docs/assets/wordmark-dark.svg">
+        <img src="https://raw.githubusercontent.com/AbiralBhattarai/riny/main/docs/assets/wordmark-light.svg" alt="riny" width="320">
+    </picture>
+</h1>
 
 **Typed, validated WebSocket messages for async Python.**
 
